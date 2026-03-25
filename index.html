@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>me presentas a alguien?</title>
+    <style>
+      :root {
+        --bg-1: #0f4c81;
+        --bg-2: #0a2e52;
+        --card: rgba(255, 255, 255, 0.1);
+        --text: #f5fbff;
+        --accent: #6ec6ff;
+        --yes: #4dd0e1;
+        --no: #90caf9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(circle at top, var(--bg-1), var(--bg-2));
+        color: var(--text);
+      }
+
+      .container {
+        width: min(92vw, 760px);
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+
+      h1,
+      h2 {
+        text-align: center;
+        margin-top: 0;
+      }
+
+      p {
+        text-align: center;
+        opacity: 0.95;
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 300ms ease;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      .button-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 1.75rem;
+      }
+
+      .button-row.first {
+        gap: 10ch;
+      }
+
+      .button-row.second {
+        gap: 1.5rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.75rem 1.6rem;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .yes {
+        background: var(--yes);
+        color: #03253c;
+      }
+
+      .no {
+        background: var(--no);
+        color: #04223c;
+      }
+
+      #no-1 {
+        position: relative;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .final {
+        font-size: 1.4rem;
+        text-align: center;
+        color: #e1f5fe;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container" aria-live="polite">
+      <section id="step-1" class="section active">
+        <h1>me presentas a alguien?</h1>
+        <p>Escoge una opción 👀</p>
+        <div class="button-row first">
+          <button id="yes-1" class="yes" type="button">sí</button>
+          <button id="no-1" class="no" type="button">no</button>
+        </div>
+      </section>
+
+      <section id="step-2" class="section">
+        <h2>es cómo las especificaciones que te di?</h2>
+        <p>Última decisión ✨</p>
+        <div class="button-row second">
+          <button id="yes-2" class="yes" type="button">sí</button>
+          <button id="no-2" class="no" type="button">no</button>
+        </div>
+      </section>
+
+      <section id="step-3" class="section">
+        <p class="final">gracias nub 💙</p>
+      </section>
+    </main>
+
+    <script>
+      const sections = {
+        step1: document.getElementById('step-1'),
+        step2: document.getElementById('step-2'),
+        step3: document.getElementById('step-3'),
+      };
+
+      const yes1 = document.getElementById('yes-1');
+      const no1 = document.getElementById('no-1');
+      const yes2 = document.getElementById('yes-2');
+      const no2 = document.getElementById('no-2');
+      const container = document.querySelector('.container');
+
+      function show(sectionToShow) {
+        Object.values(sections).forEach((section) => section.classList.remove('active'));
+        sectionToShow.classList.add('active');
+      }
+
+      function moveNoButton() {
+        const cRect = container.getBoundingClientRect();
+        const bRect = no1.getBoundingClientRect();
+
+        const maxX = cRect.width - bRect.width - 20;
+        const maxY = cRect.height - bRect.height - 20;
+
+        const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+
+        no1.style.position = 'absolute';
+        no1.style.left = `${randomX}px`;
+        no1.style.top = `${randomY}px`;
+      }
+
+      yes1.addEventListener('click', () => show(sections.step2));
+
+      ['mouseenter', 'focus', 'click', 'touchstart'].forEach((eventName) => {
+        no1.addEventListener(eventName, (event) => {
+          event.preventDefault();
+          moveNoButton();
+        });
+      });
+
+      yes2.addEventListener('click', () => show(sections.step3));
+
+      no2.addEventListener('click', () => {
+        // No hace nada intencionalmente.
+      });
+    </script>
+  </body>
+</html>
